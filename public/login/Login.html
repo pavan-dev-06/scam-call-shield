@@ -1,0 +1,456 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Scam-Call Shield</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#0066FF',
+        'navy-deep': '#0B1F3A',
+        'success': '#137333',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#0D5224',
+        'warning': '#C25900',
+        'on-warning': '#080808',
+        'warning-container': '#FFF3E0',
+        'on-warning-container': '#7A3600',
+        'light-primary': '#0B1F3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6E3FF',
+        'light-on-primary-container': '#071C36',
+        'light-secondary': '#0050CC',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DAE1FF',
+        'light-on-secondary-container': '#002B75',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F6F9',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#F4F6F9',
+        'light-surface-dim': '#DBD9DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F9FC',
+        'light-surface-container': '#EFEDF0',
+        'light-surface-container-high': '#E9E7EA',
+        'light-surface-container-highest': '#E4E2E5',
+        'light-on-surface': '#1B1B1E',
+        'light-surface-variant': '#E1E2EA',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#75777E',
+        'light-outline-variant': '#C4C6CE',
+        'light-inverse-surface': '#0B1F3A',
+        'light-inverse-on-surface': '#F2F0F3',
+        'dark-primary': '#B5C7EA',
+        'dark-on-primary': '#0B1F3A',
+        'dark-primary-container': '#1F314D',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#B3C5FF',
+        'dark-on-secondary': '#002B75',
+        'dark-secondary-container': '#003FA4',
+        'dark-on-secondary-container': '#DAE1FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1320',
+        'dark-on-background': '#E4E2E5',
+        'dark-surface': '#0B1320',
+        'dark-surface-dim': '#0B1320',
+        'dark-surface-bright': '#1F2937',
+        'dark-surface-container-lowest': '#111A2B',
+        'dark-surface-container-low': '#162238',
+        'dark-surface-container': '#1C2942',
+        'dark-surface-container-high': '#253452',
+        'dark-surface-container-highest': '#2F3F61',
+        'dark-on-surface': '#E4E2E5',
+        'dark-surface-variant': '#44474D',
+        'dark-on-surface-variant': '#C4C6CE',
+        'dark-outline': '#8E9098',
+        'dark-outline-variant': '#44474D',
+        'dark-inverse-surface': '#E4E2E5',
+        'dark-inverse-on-surface': '#1B1B1E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { opacity: 1; transition: opacity 150ms ease-out; }
+    body.page-leaving { opacity: 0.7; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between px-page-margin py-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <main class="flex-1 flex flex-col justify-center gap-gutter-lg">
+      <!-- Brand Header -->
+      <header class="flex flex-col items-center text-center gap-gutter-sm">
+        <div class="w-16 h-16 rounded-xl bg-light-primary flex items-center justify-center shadow-sm">
+          <svg class="w-9 h-9 text-light-on-primary" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L4 5.5V11.5C4 16.85 7.41 21.84 12 23C16.59 21.84 20 16.85 20 11.5V5.5L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+            <path d="M9.5 12.2L11.2 13.9L14.8 10.3" stroke="#0066FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-secondary tracking-wide" data-design-text-token="label-md">SCAM-CALL SHIELD</span>
+          <h1 class="font-headline text-headline-lg-mobile text-light-primary text-balance" data-design-text-token="headline-lg-mobile">Welcome Back!</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">Your safety starts here.</p>
+        </div>
+      </header>
+
+      <!-- Login Form Card -->
+      <section class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+        <!-- Validation / Feedback Alert -->
+        <div id="login-alert" role="alert" data-component-id="alert-error" data-component-type="alert" data-component-variant="error" hidden class="rounded-md bg-light-error-container text-light-on-error-container p-gutter-sm flex items-start gap-gutter-sm border border-light-error">
+          <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <span id="login-alert-text" class="font-body text-body-md flex-1" data-design-text-token="body-md">Please enter a valid email and password.</span>
+        </div>
+
+        <form id="login-form" class="flex flex-col gap-gutter-md" novalidate>
+          <!-- Email Field -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email Address</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-light-on-surface-variant text-[20px] absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+              <input id="login-email" type="email" placeholder="name@example.com" inputmode="email" autocomplete="email" required aria-describedby="login-email-error" class="min-h-[48px] w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-secondary focus:ring-2 focus:ring-light-secondary/20">
+            </div>
+            <span id="login-email-error" role="alert" hidden class="font-body text-body-md text-light-error" data-design-text-token="body-md"></span>
+          </label>
+
+          <!-- Password Field -->
+          <div data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+            <label for="login-password" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Password</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-light-on-surface-variant text-[20px] absolute left-3 pointer-events-none" aria-hidden="true">lock</span>
+              <input id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password" required aria-describedby="login-password-error" class="min-h-[48px] w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-12 font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-secondary focus:ring-2 focus:ring-light-secondary/20">
+              <button id="toggle-login-password" type="button" aria-label="Show password" class="w-11 h-11 absolute right-1 inline-flex items-center justify-center rounded-full text-light-on-surface-variant hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary transition-colors duration-state-change">
+                <span id="toggle-login-password-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <span id="login-password-error" role="alert" hidden class="font-body text-body-md text-light-error" data-design-text-token="body-md"></span>
+          </div>
+
+          <!-- Remember Me & Forgot Password -->
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer min-h-[44px]">
+              <input id="remember-me" type="checkbox" class="w-5 h-5 rounded-sm border-light-outline-variant text-light-secondary focus:ring-light-secondary">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Remember Me</span>
+            </label>
+            <button id="forgot-password-btn" type="button" class="min-h-[44px] px-gutter-xs font-label text-label-md text-light-secondary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary rounded-sm">
+              <span data-design-text-token="label-md">Forgot Password?</span>
+            </button>
+          </div>
+
+          <!-- Primary Login Button -->
+          <button id="login-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="min-h-[48px] w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-light-secondary text-light-on-secondary font-label text-label-lg shadow-sm hover:bg-light-primary active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change disabled:opacity-60">
+            <span id="login-submit-label" data-design-text-token="label-lg">Login</span>
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-gutter-sm my-gutter-xs">
+          <div class="h-px flex-1 bg-light-outline-variant"></div>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">OR</span>
+          <div class="h-px flex-1 bg-light-outline-variant"></div>
+        </div>
+
+        <!-- Google UI Option -->
+        <button id="google-login-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-[48px] w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary transition-colors duration-state-change">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"></path>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"></path>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Continue with Google</span>
+        </button>
+
+        <div id="info-toast" role="status" hidden class="rounded-md bg-light-secondary-container text-light-on-secondary-container p-gutter-sm flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <span id="info-toast-text" class="font-body text-body-md" data-design-text-token="body-md"></span>
+        </div>
+
+        <div id="login-success-box" role="status" hidden class="rounded-md bg-success-container text-on-success-container p-gutter-md flex flex-col gap-gutter-sm border border-success">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            <span class="font-title text-title-md" data-design-text-token="title-md">Login Verified! Redirecting...</span>
+          </div>
+          <a href="../home-dashboard/HomeDashboard.html" class="min-h-[44px] w-full inline-flex items-center justify-center rounded-md bg-success text-on-success font-label text-label-md px-gutter-md">
+            <span data-design-text-token="label-md">Open Your Protection Dashboard</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Sign Up Navigation -->
+      <p class="text-center font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+        Don&#39;t have an account?
+        <a href="../sign-up/SignUp.html" class="font-label text-label-md text-light-secondary hover:underline ml-1" data-design-text-token="label-md">Sign Up</a>
+      </p>
+    </main>
+
+    <!-- Prototype Safety Footer -->
+    <footer class="pt-gutter-md text-center">
+      <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+        Prototype Demo • Uses simulated data only. Never monitors real calls.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div id="forgot-modal" hidden class="fixed inset-0 z-30 bg-navy-deep/50 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-sm bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md shadow-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-title text-title-lg text-light-primary">Reset Password</h2>
+        <button id="close-forgot-modal" type="button" aria-label="Close" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p class="font-body text-body-md text-light-on-surface-variant">
+        Enter your registered email address to simulate a password reset verification.
+      </p>
+      <form id="forgot-form" class="flex flex-col gap-gutter-sm">
+        <input id="forgot-email" type="email" required placeholder="name@example.com" class="min-h-[48px] w-full rounded-md border border-light-outline-variant px-gutter-md font-body text-body-md">
+        <div id="forgot-feedback" hidden class="rounded-md bg-light-secondary-container text-light-on-secondary-container p-gutter-sm font-body text-body-md"></div>
+        <button type="submit" class="min-h-[44px] w-full rounded-md bg-light-secondary text-light-on-secondary font-label text-label-md">Send Reset Request</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script>
+    (async function () {
+      const form = document.getElementById('login-form');
+      const emailInput = document.getElementById('login-email');
+      const passwordInput = document.getElementById('login-password');
+      const rememberInput = document.getElementById('remember-me');
+      const emailError = document.getElementById('login-email-error');
+      const passwordError = document.getElementById('login-password-error');
+      const alertBox = document.getElementById('login-alert');
+      const alertText = document.getElementById('login-alert-text');
+      const submitBtn = document.getElementById('login-submit-btn');
+      const submitLabel = document.getElementById('login-submit-label');
+      const toggleBtn = document.getElementById('toggle-login-password');
+      const toggleIcon = document.getElementById('toggle-login-password-icon');
+      const forgotBtn = document.getElementById('forgot-password-btn');
+      const forgotModal = document.getElementById('forgot-modal');
+      const closeForgotBtn = document.getElementById('close-forgot-modal');
+      const forgotForm = document.getElementById('forgot-form');
+      const forgotEmail = document.getElementById('forgot-email');
+      const forgotFeedback = document.getElementById('forgot-feedback');
+      const googleBtn = document.getElementById('google-login-btn');
+      const infoToast = document.getElementById('info-toast');
+      const infoToastText = document.getElementById('info-toast-text');
+      const successBox = document.getElementById('login-success-box');
+
+      // Check if already logged in
+      try {
+        const session = await SCSApi.get('/api/auth/me');
+        if (session && session.user) {
+          SCSApi.navigate('../home-dashboard/HomeDashboard.html');
+          return;
+        }
+      } catch (e) {}
+
+      // Restore remembered email if stored
+      try {
+        const rememberedEmail = localStorage.getItem('scs_remember_email');
+        if (rememberedEmail) {
+          emailInput.value = rememberedEmail;
+          rememberInput.checked = true;
+        }
+      } catch (e) {}
+
+      toggleBtn.addEventListener('click', function () {
+        const isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        toggleIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      });
+
+      function showToast(msg) {
+        infoToastText.textContent = msg;
+        infoToast.hidden = false;
+      }
+
+      forgotBtn.addEventListener('click', function () {
+        forgotEmail.value = emailInput.value.trim();
+        forgotFeedback.hidden = true;
+        forgotModal.hidden = false;
+      });
+
+      closeForgotBtn.addEventListener('click', function () {
+        forgotModal.hidden = true;
+      });
+
+      forgotModal.addEventListener('click', function (e) {
+        if (e.target === forgotModal) forgotModal.hidden = true;
+      });
+
+      forgotForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        try {
+          const res = await SCSApi.post('/api/auth/forgot-password', { email: forgotEmail.value.trim() });
+          forgotFeedback.textContent = res.message || 'If an account matches this email, a reset verification has been logged.';
+          forgotFeedback.hidden = false;
+        } catch (err) {
+          forgotFeedback.textContent = err.message || 'Unable to process reset request.';
+          forgotFeedback.hidden = false;
+        }
+      });
+
+      googleBtn.addEventListener('click', async function () {
+        try {
+          const providers = await SCSApi.get('/api/auth/providers');
+          if (providers && providers.googleEnabled && providers.googleAuthUrl) {
+            window.location.href = providers.googleAuthUrl;
+          } else {
+            showToast('Google Sign-In is not configured on this server. Add Google OAuth keys in .env or use email login above.');
+          }
+        } catch (err) {
+          showToast('Google Sign-In is currently unavailable. Please use email login above.');
+        }
+      });
+
+      function isValidEmail(val) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim());
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        let valid = true;
+        alertBox.hidden = true;
+        infoToast.hidden = true;
+        successBox.hidden = true;
+        emailError.hidden = true;
+        passwordError.hidden = true;
+        emailInput.removeAttribute('aria-invalid');
+        passwordInput.removeAttribute('aria-invalid');
+
+        if (!isValidEmail(emailInput.value)) {
+          emailError.textContent = 'Please enter a valid email address.';
+          emailError.hidden = false;
+          emailInput.setAttribute('aria-invalid', 'true');
+          valid = false;
+        }
+
+        if (passwordInput.value.trim().length < 6) {
+          passwordError.textContent = 'Password must be at least 6 characters.';
+          passwordError.hidden = false;
+          passwordInput.setAttribute('aria-invalid', 'true');
+          valid = false;
+        }
+
+        if (!valid) {
+          alertText.textContent = 'Please fix the highlighted fields before logging in.';
+          alertBox.hidden = false;
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitLabel.textContent = 'Logging in...';
+
+        try {
+          const data = await SCSApi.post('/api/auth/login', {
+            email: emailInput.value.trim(),
+            password: passwordInput.value,
+            rememberMe: rememberInput.checked
+          });
+
+          try {
+            if (rememberInput.checked) {
+              localStorage.setItem('scs_remember_email', emailInput.value.trim());
+            } else {
+              localStorage.removeItem('scs_remember_email');
+            }
+            if (data.user && data.user.name) {
+              localStorage.setItem('scs_user_name', data.user.name);
+              localStorage.setItem('scs_user_email', data.user.email);
+            }
+          } catch (err) {}
+
+          successBox.hidden = false;
+          setTimeout(function () {
+            SCSApi.navigate('../home-dashboard/HomeDashboard.html');
+          }, 450);
+        } catch (err) {
+          alertText.textContent = err.message || 'Invalid email or password.';
+          alertBox.hidden = false;
+          submitBtn.disabled = false;
+          submitLabel.textContent = 'Login';
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

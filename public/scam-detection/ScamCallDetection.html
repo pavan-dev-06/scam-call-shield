@@ -1,0 +1,479 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scam Call Detection — Scam-Call Shield</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#0066FF',
+        'navy-deep': '#0B1F3A',
+        'success': '#137333',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#0D5224',
+        'warning': '#C25900',
+        'on-warning': '#080808',
+        'warning-container': '#FFF3E0',
+        'on-warning-container': '#7A3600',
+        'light-primary': '#0B1F3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6E3FF',
+        'light-on-primary-container': '#071C36',
+        'light-secondary': '#0050CC',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DAE1FF',
+        'light-on-secondary-container': '#002B75',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F6F9',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#F4F6F9',
+        'light-surface-dim': '#DBD9DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F9FC',
+        'light-surface-container': '#EFEDF0',
+        'light-surface-container-high': '#E9E7EA',
+        'light-surface-container-highest': '#E4E2E5',
+        'light-on-surface': '#1B1B1E',
+        'light-surface-variant': '#E1E2EA',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#75777E',
+        'light-outline-variant': '#C4C6CE',
+        'light-inverse-surface': '#0B1F3A',
+        'light-inverse-on-surface': '#F2F0F3',
+        'dark-primary': '#B5C7EA',
+        'dark-on-primary': '#0B1F3A',
+        'dark-primary-container': '#1F314D',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#B3C5FF',
+        'dark-on-secondary': '#002B75',
+        'dark-secondary-container': '#003FA4',
+        'dark-on-secondary-container': '#DAE1FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1320',
+        'dark-on-background': '#E4E2E5',
+        'dark-surface': '#0B1320',
+        'dark-surface-dim': '#0B1320',
+        'dark-surface-bright': '#1F2937',
+        'dark-surface-container-lowest': '#111A2B',
+        'dark-surface-container-low': '#162238',
+        'dark-surface-container': '#1C2942',
+        'dark-surface-container-high': '#253452',
+        'dark-surface-container-highest': '#2F3F61',
+        'dark-on-surface': '#E4E2E5',
+        'dark-surface-variant': '#44474D',
+        'dark-on-surface-variant': '#C4C6CE',
+        'dark-outline': '#8E9098',
+        'dark-outline-variant': '#44474D',
+        'dark-inverse-surface': '#E4E2E5',
+        'dark-inverse-on-surface': '#1B1B1E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { opacity: 1; transition: opacity 150ms ease-out; }
+    body.page-leaving { opacity: 0.7; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col px-page-margin pt-gutter-md pb-24 gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top App Header -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-light-primary flex items-center justify-center shadow-sm">
+          <svg class="w-6 h-6 text-light-on-primary" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L4 5.5V11.5C4 16.85 7.41 21.84 12 23C16.59 21.84 20 16.85 20 11.5V5.5L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+            <path d="M9.5 12.2L11.2 13.9L14.8 10.3" stroke="#0066FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <div>
+          <span class="font-headline text-headline-md text-light-primary block leading-tight" data-design-text-token="headline-md">Scam Call Detection</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Simulated AI Analyzer</span>
+        </div>
+      </div>
+      <!-- Language Selector -->
+      <label class="sr-only" for="alert-language">Alert Language</label>
+      <select id="alert-language" class="min-h-[40px] rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm font-label text-label-sm text-light-primary focus:border-light-secondary">
+        <option value="en">English</option>
+        <option value="te">తెలుగు (Telugu)</option>
+        <option value="hi">हिन्दी (Hindi)</option>
+      </select>
+    </header>
+
+    <main class="flex flex-col gap-gutter-md">
+      <!-- Prototype Disclaimer -->
+      <div role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-sm flex items-start gap-gutter-sm border border-light-outline-variant">
+        <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">info</span>
+        <span class="font-body text-body-md flex-1" data-design-text-token="body-md">Simulation Mode: Uses sample conversations. Does not intercept, record, or monitor real phone calls.</span>
+      </div>
+
+      <!-- Sample Scenario Selector -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Select Sample Conversation</h2>
+        <div class="grid grid-cols-2 gap-gutter-xs">
+          <button type="button" data-scenario="otp" class="scenario-btn min-h-[44px] px-gutter-sm py-gutter-xs rounded-md border border-light-secondary bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm text-left">
+            Fake Bank OTP
+          </button>
+          <button type="button" data-scenario="threat" class="scenario-btn min-h-[44px] px-gutter-sm py-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm text-left">
+            Account Freeze Threat
+          </button>
+          <button type="button" data-scenario="lottery" class="scenario-btn min-h-[44px] px-gutter-sm py-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm text-left">
+            Fake Lottery Prize
+          </button>
+          <button type="button" data-scenario="safe" class="scenario-btn min-h-[44px] px-gutter-sm py-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm text-left">
+            Doctor Appointment
+          </button>
+        </div>
+      </section>
+
+      <!-- Caller Info Card -->
+      <section class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span id="caller-avatar" class="w-12 h-12 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">call</span>
+            </span>
+            <div class="min-w-0">
+              <h1 id="caller-name" class="font-title text-title-lg text-light-on-surface truncate" data-design-text-token="title-lg">Unknown Bank Desk</h1>
+              <p id="caller-number" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">+91 81042 99120</p>
+            </div>
+          </div>
+          <span id="call-status-pill" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+            Ready
+          </span>
+        </div>
+
+        <!-- Sample Transcript -->
+        <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Simulated Transcript</span>
+            <button id="toggle-edit-transcript" type="button" class="font-label text-label-sm text-light-secondary hover:underline">Edit text</button>
+          </div>
+          <p id="call-transcript" class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md"></p>
+          <textarea id="call-transcript-input" rows="3" hidden class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-secondary focus:ring-2 focus:ring-light-secondary/20"></textarea>
+        </div>
+
+        <!-- Simulation Action Buttons -->
+        <div class="grid grid-cols-1 gap-gutter-sm">
+          <button id="simulate-call-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-[48px] w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">ring_volume</span>
+            <span data-design-text-token="label-lg">Simulate Incoming Call</span>
+          </button>
+          <button id="analyze-call-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="min-h-[48px] w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md rounded-md bg-light-secondary text-light-on-secondary font-label text-label-lg shadow-sm hover:bg-light-primary disabled:opacity-60">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">manage_search</span>
+            <span id="analyze-btn-label" data-design-text-token="label-lg">Analyze Conversation</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Risk Classification & Multilingual Alert Result -->
+      <section id="analysis-result" hidden class="rounded-lg border p-gutter-md flex flex-col gap-gutter-sm bg-light-error-container border-light-error text-light-on-error-container">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span id="risk-icon" class="material-symbols-outlined text-[24px]" aria-hidden="true">gpp_maybe</span>
+            <span id="risk-badge" class="font-title text-title-lg" data-design-text-token="title-lg">RED — HIGH RISK</span>
+          </div>
+          <span id="risk-score-pill" class="font-mono text-mono-md px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface" data-design-text-token="mono-md">Score: 0/100</span>
+        </div>
+
+        <p id="multilingual-warning" class="font-title text-title-md text-pretty" data-design-text-token="title-md"></p>
+
+        <div class="rounded-md bg-light-surface-container-lowest/90 text-light-on-surface p-gutter-sm flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Why this was flagged:</span>
+          <p id="risk-explanation" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md"></p>
+          <div id="matched-keywords-row" hidden class="flex flex-wrap gap-1 pt-gutter-xs"></div>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+          <span class="font-label text-label-sm">Saved to Call History</span>
+          <a href="../call-history/CallHistory.html" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-primary font-label text-label-sm hover:opacity-90">
+            <span>View History</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+      <div id="detect-error-box" role="alert" hidden class="rounded-md bg-light-error-container text-light-on-error-container p-gutter-sm font-body text-body-md border border-light-error"></div>
+    </main>
+  </div>
+
+  <!-- Bottom Navigation Bar -->
+  <nav aria-label="Main navigation" class="fixed bottom-0 inset-x-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant">
+    <div class="max-w-md mx-auto grid grid-cols-5">
+      <a href="../home-dashboard/HomeDashboard.html" class="min-h-[60px] flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../scam-detection/ScamCallDetection.html" aria-current="page" class="min-h-[60px] flex flex-col items-center justify-center gap-0.5 text-light-secondary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shield</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Scan</span>
+      </a>
+      <a href="../call-history/CallHistory.html" class="min-h-[60px] flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">History</span>
+      </a>
+      <a href="../trusted-contacts/TrustedContacts.html" class="min-h-[60px] flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Contacts</span>
+      </a>
+      <a href="../settings/Settings.html" class="min-h-[60px] flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="../js/api.js"></script>
+  <script>
+    (async function () {
+      const user = await SCSApi.requireAuth();
+      if (!user) return;
+
+      const langSelect = document.getElementById('alert-language');
+      const callerNameEl = document.getElementById('caller-name');
+      const callerNumberEl = document.getElementById('caller-number');
+      const callerAvatarEl = document.getElementById('caller-avatar');
+      const transcriptEl = document.getElementById('call-transcript');
+      const transcriptInput = document.getElementById('call-transcript-input');
+      const toggleEditBtn = document.getElementById('toggle-edit-transcript');
+      const statusPill = document.getElementById('call-status-pill');
+      const resultBox = document.getElementById('analysis-result');
+      const riskIcon = document.getElementById('risk-icon');
+      const riskBadge = document.getElementById('risk-badge');
+      const riskScorePill = document.getElementById('risk-score-pill');
+      const warningText = document.getElementById('multilingual-warning');
+      const explanationText = document.getElementById('risk-explanation');
+      const keywordsRow = document.getElementById('matched-keywords-row');
+      const analyzeBtn = document.getElementById('analyze-call-btn');
+      const analyzeBtnLabel = document.getElementById('analyze-btn-label');
+      const errorBox = document.getElementById('detect-error-box');
+
+      let scenarios = {};
+      let activeKey = 'otp';
+      let isEditingTranscript = false;
+      let lastAnalysis = null;
+
+      // Sync preferred language from user settings or localStorage
+      const preferredLang = (user.settings && user.settings.preferredLanguage) || localStorage.getItem('scs_lang') || 'en';
+      if (['en', 'te', 'hi'].includes(preferredLang)) {
+        langSelect.value = preferredLang;
+      }
+
+      try {
+        const res = await SCSApi.get('/api/calls/samples');
+        (res.samples || []).forEach(function (s) {
+          scenarios[s.key] = s;
+        });
+      } catch (err) {
+        errorBox.textContent = 'Could not load sample scenarios.';
+        errorBox.hidden = false;
+        return;
+      }
+
+      function loadScenario(key) {
+        const item = scenarios[key];
+        if (!item) return;
+        activeKey = key;
+        callerNameEl.textContent = item.callerName;
+        callerNumberEl.textContent = item.callerNumber;
+        transcriptEl.textContent = '"' + item.transcript + '"';
+        transcriptInput.value = item.transcript;
+        statusPill.textContent = 'Ready';
+        statusPill.className = 'px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm shrink-0';
+        callerAvatarEl.classList.remove('animate-pulse', 'bg-light-error-container', 'text-light-on-error-container');
+        callerAvatarEl.classList.add('bg-light-primary-container', 'text-light-on-primary-container');
+        resultBox.hidden = true;
+        errorBox.hidden = true;
+        lastAnalysis = null;
+      }
+
+      function renderAnalysisResult(analysis) {
+        lastAnalysis = analysis;
+        const lang = langSelect.value;
+        const level = analysis.riskLevel;
+
+        riskIcon.textContent = level === 'HIGH RISK' ? 'gpp_maybe' : level === 'SUSPICIOUS' ? 'warning' : 'check_circle';
+        riskBadge.textContent = level === 'HIGH RISK' ? 'RED — HIGH RISK' : level === 'SUSPICIOUS' ? 'ORANGE — SUSPICIOUS' : 'GREEN — SAFE';
+        riskScorePill.textContent = 'Score: ' + analysis.riskScore + '/100';
+        warningText.textContent = (analysis.warnings && analysis.warnings[lang]) || analysis.warning || '';
+        explanationText.textContent = analysis.reason;
+
+        keywordsRow.innerHTML = '';
+        if (analysis.matchedKeywords && analysis.matchedKeywords.length > 0) {
+          analysis.matchedKeywords.forEach(function (kw) {
+            const tag = document.createElement('span');
+            tag.className = 'px-2 py-0.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface';
+            tag.textContent = kw;
+            keywordsRow.appendChild(tag);
+          });
+          keywordsRow.hidden = false;
+        } else {
+          keywordsRow.hidden = true;
+        }
+
+        resultBox.className = 'rounded-lg border p-gutter-md flex flex-col gap-gutter-sm ' + (
+          level === 'HIGH RISK'
+            ? 'bg-light-error-container border-light-error text-light-on-error-container'
+            : level === 'SUSPICIOUS'
+            ? 'bg-warning-container border-warning text-on-warning-container'
+            : 'bg-success-container border-success text-on-success-container'
+        );
+        resultBox.hidden = false;
+      }
+
+      document.querySelectorAll('.scenario-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-scenario');
+          document.querySelectorAll('.scenario-btn').forEach(function (b) {
+            b.className = 'scenario-btn min-h-[44px] px-gutter-sm py-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm text-left';
+          });
+          btn.className = 'scenario-btn min-h-[44px] px-gutter-sm py-gutter-xs rounded-md border border-light-secondary bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm text-left';
+          loadScenario(key);
+        });
+      });
+
+      toggleEditBtn.addEventListener('click', function () {
+        isEditingTranscript = !isEditingTranscript;
+        transcriptEl.hidden = isEditingTranscript;
+        transcriptInput.hidden = !isEditingTranscript;
+        toggleEditBtn.textContent = isEditingTranscript ? 'Done' : 'Edit text';
+        if (!isEditingTranscript) {
+          transcriptEl.textContent = '"' + transcriptInput.value.trim() + '"';
+        }
+      });
+
+      document.getElementById('simulate-call-btn').addEventListener('click', function () {
+        statusPill.textContent = 'Incoming Call (Simulated)';
+        statusPill.className = 'px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0';
+        callerAvatarEl.classList.add('animate-pulse');
+        errorBox.hidden = true;
+      });
+
+      analyzeBtn.addEventListener('click', async function () {
+        errorBox.hidden = true;
+        const textToAnalyze = (isEditingTranscript ? transcriptInput.value : scenarios[activeKey]?.transcript || transcriptInput.value).trim();
+        if (!textToAnalyze) {
+          errorBox.textContent = 'Please select or enter a simulated transcript to analyze.';
+          errorBox.hidden = false;
+          return;
+        }
+
+        analyzeBtn.disabled = true;
+        analyzeBtnLabel.textContent = 'Analyzing...';
+        statusPill.textContent = 'Analyzing...';
+        callerAvatarEl.classList.remove('animate-pulse');
+
+        try {
+          const item = scenarios[activeKey] || {};
+          const res = await SCSApi.post('/api/calls/analyze', {
+            scenarioKey: activeKey,
+            callerName: item.callerName || callerNameEl.textContent,
+            callerNumber: item.callerNumber || callerNumberEl.textContent,
+            title: item.title || item.callerName || 'Simulated Call',
+            transcript: textToAnalyze,
+            language: langSelect.value
+          });
+          statusPill.textContent = 'Analysis Complete';
+          statusPill.className = 'px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0';
+          renderAnalysisResult(res.record);
+        } catch (err) {
+          errorBox.textContent = err.message || 'Analysis failed. Please try again.';
+          errorBox.hidden = false;
+          statusPill.textContent = 'Error';
+        } finally {
+          analyzeBtn.disabled = false;
+          analyzeBtnLabel.textContent = 'Analyze Conversation';
+        }
+      });
+
+      langSelect.addEventListener('change', async function () {
+        try {
+          localStorage.setItem('scs_lang', langSelect.value);
+          await SCSApi.put('/api/settings/preferences', { preferredLanguage: langSelect.value });
+        } catch (e) {}
+        if (lastAnalysis) {
+          renderAnalysisResult(lastAnalysis);
+        }
+      });
+
+      loadScenario('otp');
+    })();
+  </script>
+
+
+</body></html>

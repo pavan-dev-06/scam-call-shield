@@ -1,0 +1,507 @@
+{
+  "users": [
+    {
+      "id": "0702dc2b-1536-4506-95b6-01749ade69c7",
+      "name": "Pavan akula",
+      "email": "pavanakula0001@gmail.com",
+      "phone": "7569586551",
+      "passwordHash": "$2b$10$AVplENw6vkJR9Y9z2BO08e.w9GCW4gy27UJwuJGAbNyIpxmdrhW16",
+      "termsAccepted": true,
+      "termsVersion": "1.0",
+      "termsAcceptedAt": "2026-12-18T12:50:44.363Z",
+      "settings": {
+        "highRiskAlerts": true,
+        "autoAlertContacts": true,
+        "preferredLanguage": "en",
+        "saveCallHistory": true
+      },
+      "createdAt": "2026-12-18T10:06:27.834Z",
+      "updatedAt": "2026-12-18T12:50:44.365Z"
+    },
+    {
+      "id": "95392b39-3a42-40ef-99a8-cf1b30b9043d",
+      "name": "satwika",
+      "email": "blakshmisatwika@gmail.com",
+      "phone": "7396373771",
+      "passwordHash": "$2b$10$JtM3EDm3oPuIv5uAsu7fpui.0eoc4fe4Lbl/i65vSEgbjMDrr249W",
+      "termsAccepted": true,
+      "termsVersion": "1.0",
+      "termsAcceptedAt": "2026-12-18T10:06:27.079Z",
+      "settings": {
+        "highRiskAlerts": true,
+        "autoAlertContacts": false,
+        "preferredLanguage": "te",
+        "saveCallHistory": true
+      },
+      "createdAt": "2026-12-18T10:36:28.185Z",
+      "updatedAt": "2026-12-18T10:46:33.940Z"
+    }
+  ],
+  "callAnalyses": [
+    {
+      "id": "bcf16a20-5db5-43a6-bcc7-5ba4444eea57",
+      "analyzedAt": "2026-12-18T10:39:54.402Z",
+      "userId": "95392b39-3a42-40ef-99a8-cf1b30b9043d",
+      "scenarioKey": "otp",
+      "callerName": "Unknown Bank Desk",
+      "callerNumber": "+91 81042 99120",
+      "title": "Fake Bank OTP Scam",
+      "transcript": "Hello, I am calling from SBI Security Desk. Your ATM card is blocked. Please share the 6-digit OTP and your net-banking password immediately to reactivate.",
+      "riskScore": 100,
+      "riskLevel": "HIGH RISK",
+      "reason": "Detected request for OTP, PIN, or banking password, suspected bank or security desk impersonation, artificial time pressure and urgency tactics.",
+      "matchedKeywords": [
+        "OTP / Password Request",
+        "Bank Impersonation",
+        "Artificial Urgency"
+      ],
+      "warning": "Warning! This conversation may be a scam. Never share your OTP or banking password.",
+      "warnings": {
+        "en": "Warning! This conversation may be a scam. Never share your OTP or banking password.",
+        "te": "హెచ్చరిక! ఈ కాల్ మోసం కావచ్చు. మీ OTP లేదా బ్యాంకింగ్ పాస్‌వర్డ్‌ను ఎవరితోనూ పంచుకోకండి.",
+        "hi": "चेतावनी! यह बातचीत एक घोटाला हो सकती है। अपना OTP या बैंकिंग पासवर्ड कभी साझा न करें।"
+      },
+      "language": "en"
+    },
+    {
+      "id": "9458e5d5-3f61-4a24-9a2c-9dbf4fccfe7b",
+      "analyzedAt": "2026-12-18T10:40:05.082Z",
+      "userId": "95392b39-3a42-40ef-99a8-cf1b30b9043d",
+      "scenarioKey": "safe",
+      "callerName": "Apollo Clinic Reminder",
+      "callerNumber": "+91 40 2360 7777",
+      "title": "Apollo Clinic Reminder",
+      "transcript": "Good morning, this is a reminder for your routine checkup tomorrow at 10:30 AM with Dr. Rao. No payment or OTP is needed.",
+      "riskScore": 0,
+      "riskLevel": "SAFE",
+      "reason": "No requests for OTPs, passwords, urgent payments, or sensitive personal data were detected.",
+      "matchedKeywords": [],
+      "warning": "Safe Call: No scam patterns or sensitive data requests were found in this conversation.",
+      "warnings": {
+        "en": "Safe Call: No scam patterns or sensitive data requests were found in this conversation.",
+        "te": "సురక్షిత కాల్: ఈ సంభాషణలో ఎటువంటి మోసపూరిత లక్షణాలు కనిపించలేదు.",
+        "hi": "सुरक्षित कॉल: इस बातचीत में कोई धोखाधड़ी या संवेदनशील जानकारी की मांग नहीं मिली।"
+      },
+      "language": "en"
+    },
+    {
+      "id": "39a54da6-7e78-43cc-8f8e-3a3450863719",
+      "analyzedAt": "2026-12-18T10:42:59.186Z",
+      "userId": "95392b39-3a42-40ef-99a8-cf1b30b9043d",
+      "scenarioKey": "otp",
+      "callerName": "Unknown Bank Desk",
+      "callerNumber": "+91 81042 99120",
+      "title": "Fake Bank OTP Scam",
+      "transcript": "Hello, I am calling from SBI Security Desk. Your ATM card is blocked. Please share the 6-digit OTP and your net-banking password immediately to reactivate.",
+      "riskScore": 100,
+      "riskLevel": "HIGH RISK",
+      "reason": "Detected request for OTP, PIN, or banking password, suspected bank or security desk impersonation, artificial time pressure and urgency tactics.",
+      "matchedKeywords": [
+        "OTP / Password Request",
+        "Bank Impersonation",
+        "Artificial Urgency"
+      ],
+      "warning": "Warning! This conversation may be a scam. Never share your OTP or banking password.",
+      "warnings": {
+        "en": "Warning! This conversation may be a scam. Never share your OTP or banking password.",
+        "te": "హెచ్చరిక! ఈ కాల్ మోసం కావచ్చు. మీ OTP లేదా బ్యాంకింగ్ పాస్‌వర్డ్‌ను ఎవరితోనూ పంచుకోకండి.",
+        "hi": "चेतावनी! यह बातचीत एक घोटाला हो सकती है। अपना OTP या बैंकिंग पासवर्ड कभी साझा न करें।"
+      },
+      "language": "en"
+    },
+    {
+      "id": "bd84799a-e2e1-4a7a-a61e-cececa378b5d",
+      "analyzedAt": "2026-12-18T10:43:16.803Z",
+      "userId": "95392b39-3a42-40ef-99a8-cf1b30b9043d",
+      "scenarioKey": "otp",
+      "callerName": "Unknown Bank Desk",
+      "callerNumber": "+91 81042 99120",
+      "title": "Fake Bank OTP Scam",
+      "transcript": "Hello, I am calling from SBI Security Desk. Your ATM card is blocked. Please share the 6-digit OTP and your net-banking password immediately to reactivate.",
+      "riskScore": 100,
+      "riskLevel": "HIGH RISK",
+      "reason": "Detected request for OTP, PIN, or banking password, suspected bank or security desk impersonation, artificial time pressure and urgency tactics.",
+      "matchedKeywords": [
+        "OTP / Password Request",
+        "Bank Impersonation",
+        "Artificial Urgency"
+      ],
+      "warning": "Warning! This conversation may be a scam. Never share your OTP or banking password.",
+      "warnings": {
+        "en": "Warning! This conversation may be a scam. Never share your OTP or banking password.",
+        "te": "హెచ్చరిక! ఈ కాల్ మోసం కావచ్చు. మీ OTP లేదా బ్యాంకింగ్ పాస్‌వర్డ్‌ను ఎవరితోనూ పంచుకోకండి.",
+        "hi": "चेतावनी! यह बातचीत एक घोटाला हो सकती है। अपना OTP या बैंकिंग पासवर्ड कभी साझा न करें।"
+      },
+      "language": "en"
+    },
+    {
+      "id": "8efd8c5a-d286-4fa7-bf0e-755dbf40c2c6",
+      "analyzedAt": "2026-12-18T10:45:15.897Z",
+      "userId": "95392b39-3a42-40ef-99a8-cf1b30b9043d",
+      "scenarioKey": "safe",
+      "callerName": "Apollo Clinic Reminder",
+      "callerNumber": "+91 40 2360 7777",
+      "title": "Apollo Clinic Reminder",
+      "transcript": "Good morning, this is a reminder for your routine checkup tomorrow at 10:30 AM with Dr. Rao. No payment or OTP is needed.",
+      "riskScore": 0,
+      "riskLevel": "SAFE",
+      "reason": "No requests for OTPs, passwords, urgent payments, or sensitive personal data were detected.",
+      "matchedKeywords": [],
+      "warning": "Safe Call: No scam patterns or sensitive data requests were found in this conversation.",
+      "warnings": {
+        "en": "Safe Call: No scam patterns or sensitive data requests were found in this conversation.",
+        "te": "సురక్షిత కాల్: ఈ సంభాషణలో ఎటువంటి మోసపూరిత లక్షణాలు కనిపించలేదు.",
+        "hi": "सुरक्षित कॉल: इस बातचीत में कोई धोखाधड़ी या संवेदनशील जानकारी की मांग नहीं मिली।"
+      },
+      "language": "en"
+    },
+    {
+      "id": "a1d1f9fa-8220-4b77-bb37-899473b34cac",
+      "analyzedAt": "2026-12-18T10:46:07.034Z",
+      "userId": "95392b39-3a42-40ef-99a8-cf1b30b9043d",
+      "scenarioKey": "threat",
+      "callerName": "Fake KYC Enforcement",
+      "callerNumber": "+91 93412 00817",
+      "title": "Threatening Account Freeze",
+      "transcript": "This is an urgent notice. Your bank account will be frozen in 15 minutes due to pending KYC. Transfer Rs. 2,500 verification fee right now or face legal action.",
+      "riskScore": 100,
+      "riskLevel": "HIGH RISK",
+      "reason": "Detected suspected bank or security desk impersonation, threatening account-freeze or legal-action statements, artificial time pressure and urgency tactics, request for an upfront verification or processing payment.",
+      "matchedKeywords": [
+        "Bank Impersonation",
+        "Account Freeze / Legal Threat",
+        "Artificial Urgency",
+        "Upfront Fee / Payment Demand"
+      ],
+      "warning": "Danger! Threatening statements and urgent payment demands are classic fraud tactics. Hang up immediately.",
+      "warnings": {
+        "en": "Danger! Threatening statements and urgent payment demands are classic fraud tactics. Hang up immediately.",
+        "te": "ప్రమాదం! బెదిరింపు మాటలు మరియు తక్షణ డబ్బు చెల్లింపు డిమాండ్లు మోసం. వెంటనే కాల్ కట్ చేయండి.",
+        "hi": "खतरा! डराने वाले बयान और तुरंत भुगतान की मांग ठगी के तरीके हैं। तुरंत फोन काट दें।"
+      },
+      "language": "en"
+    },
+    {
+      "id": "d4bae525-d0e2-49d4-aabe-4fedd65ad119",
+      "analyzedAt": "2026-12-18T10:46:18.363Z",
+      "userId": "95392b39-3a42-40ef-99a8-cf1b30b9043d",
+      "scenarioKey": "lottery",
+      "callerName": "Mega Prize Claim",
+      "callerNumber": "+91 70931 44512",
+      "title": "Fake Lottery Prize Claim",
+      "transcript": "Congratulations! Your mobile number won a Rs. 5,00,000 lucky draw prize. Share your Aadhaar number and pay a small processing fee to claim.",
+      "riskScore": 65,
+      "riskLevel": "SUSPICIOUS",
+      "reason": "Detected unsolicited lottery or prize claim, request for an upfront verification or processing payment, request for sensitive personal identification (such as Aadhaar or card details).",
+      "matchedKeywords": [
+        "Fake Prize / Lottery Claim",
+        "Upfront Fee / Payment Demand",
+        "Sensitive ID Request"
+      ],
+      "warning": "Caution! Unsolicited offers or requests for personal details and fees are suspicious. Verify independently before acting.",
+      "warnings": {
+        "en": "Caution! Unsolicited offers or requests for personal details and fees are suspicious. Verify independently before acting.",
+        "te": "జాగ్రత్త! లాటరీ లేదా వ్యక్తిగత వివరాలు అడిగే కాల్స్ అనుమానాస్పదం. నిర్ధారించుకున్న తర్వాతే స్పందించండి.",
+        "hi": "सावधान! लॉटरी या इनाम के नाम पर व्यक्तिगत जानकारी या शुल्क मांगने वाली कॉल संदिग्ध हैं।"
+      },
+      "language": "en"
+    },
+    {
+      "id": "c1196ec2-5831-4057-8ceb-8b0a800672d1",
+      "analyzedAt": "2026-12-18T10:46:36.595Z",
+      "userId": "95392b39-3a42-40ef-99a8-cf1b30b9043d",
+      "scenarioKey": "threat",
+      "callerName": "Fake KYC Enforcement",
+      "callerNumber": "+91 93412 00817",
+      "title": "Threatening Account Freeze",
+      "transcript": "This is an urgent notice. Your bank account will be frozen in 15 minutes due to pending KYC. Transfer Rs. 2,500 verification fee right now or face legal action.",
+      "riskScore": 100,
+      "riskLevel": "HIGH RISK",
+      "reason": "Detected suspected bank or security desk impersonation, threatening account-freeze or legal-action statements, artificial time pressure and urgency tactics, request for an upfront verification or processing payment.",
+      "matchedKeywords": [
+        "Bank Impersonation",
+        "Account Freeze / Legal Threat",
+        "Artificial Urgency",
+        "Upfront Fee / Payment Demand"
+      ],
+      "warning": "ప్రమాదం! బెదిరింపు మాటలు మరియు తక్షణ డబ్బు చెల్లింపు డిమాండ్లు మోసం. వెంటనే కాల్ కట్ చేయండి.",
+      "warnings": {
+        "en": "Danger! Threatening statements and urgent payment demands are classic fraud tactics. Hang up immediately.",
+        "te": "ప్రమాదం! బెదిరింపు మాటలు మరియు తక్షణ డబ్బు చెల్లింపు డిమాండ్లు మోసం. వెంటనే కాల్ కట్ చేయండి.",
+        "hi": "खतरा! डराने वाले बयान और तुरंत भुगतान की मांग ठगी के तरीके हैं। तुरंत फोन काट दें।"
+      },
+      "language": "te"
+    },
+    {
+      "id": "a3e89b1a-c4a1-48a1-af5a-bc296a48e3a8",
+      "analyzedAt": "2026-12-18T10:46:43.162Z",
+      "userId": "95392b39-3a42-40ef-99a8-cf1b30b9043d",
+      "scenarioKey": "threat",
+      "callerName": "Fake KYC Enforcement",
+      "callerNumber": "+91 93412 00817",
+      "title": "Threatening Account Freeze",
+      "transcript": "This is an urgent notice. Your bank account will be frozen in 15 minutes due to pending KYC. Transfer Rs. 2,500 verification fee right now or face legal action.",
+      "riskScore": 100,
+      "riskLevel": "HIGH RISK",
+      "reason": "Detected suspected bank or security desk impersonation, threatening account-freeze or legal-action statements, artificial time pressure and urgency tactics, request for an upfront verification or processing payment.",
+      "matchedKeywords": [
+        "Bank Impersonation",
+        "Account Freeze / Legal Threat",
+        "Artificial Urgency",
+        "Upfront Fee / Payment Demand"
+      ],
+      "warning": "ప్రమాదం! బెదిరింపు మాటలు మరియు తక్షణ డబ్బు చెల్లింపు డిమాండ్లు మోసం. వెంటనే కాల్ కట్ చేయండి.",
+      "warnings": {
+        "en": "Danger! Threatening statements and urgent payment demands are classic fraud tactics. Hang up immediately.",
+        "te": "ప్రమాదం! బెదిరింపు మాటలు మరియు తక్షణ డబ్బు చెల్లింపు డిమాండ్లు మోసం. వెంటనే కాల్ కట్ చేయండి.",
+        "hi": "खतरा! डराने वाले बयान और तुरंत भुगतान की मांग ठगी के तरीके हैं। तुरंत फोन काट दें।"
+      },
+      "language": "te"
+    },
+    {
+      "id": "43a79c44-84e0-4eea-8e57-b74656a0dd4f",
+      "analyzedAt": "2026-12-18T10:46:46.930Z",
+      "userId": "95392b39-3a42-40ef-99a8-cf1b30b9043d",
+      "scenarioKey": "lottery",
+      "callerName": "Mega Prize Claim",
+      "callerNumber": "+91 70931 44512",
+      "title": "Fake Lottery Prize Claim",
+      "transcript": "Congratulations! Your mobile number won a Rs. 5,00,000 lucky draw prize. Share your Aadhaar number and pay a small processing fee to claim.",
+      "riskScore": 65,
+      "riskLevel": "SUSPICIOUS",
+      "reason": "Detected unsolicited lottery or prize claim, request for an upfront verification or processing payment, request for sensitive personal identification (such as Aadhaar or card details).",
+      "matchedKeywords": [
+        "Fake Prize / Lottery Claim",
+        "Upfront Fee / Payment Demand",
+        "Sensitive ID Request"
+      ],
+      "warning": "జాగ్రత్త! లాటరీ లేదా వ్యక్తిగత వివరాలు అడిగే కాల్స్ అనుమానాస్పదం. నిర్ధారించుకున్న తర్వాతే స్పందించండి.",
+      "warnings": {
+        "en": "Caution! Unsolicited offers or requests for personal details and fees are suspicious. Verify independently before acting.",
+        "te": "జాగ్రత్త! లాటరీ లేదా వ్యక్తిగత వివరాలు అడిగే కాల్స్ అనుమానాస్పదం. నిర్ధారించుకున్న తర్వాతే స్పందించండి.",
+        "hi": "सावधान! लॉटरी या इनाम के नाम पर व्यक्तिगत जानकारी या शुल्क मांगने वाली कॉल संदिग्ध हैं।"
+      },
+      "language": "te"
+    },
+    {
+      "id": "4af6f1af-f650-4d50-ac9d-a9fa970077b4",
+      "analyzedAt": "2026-12-18T10:46:57.811Z",
+      "userId": "95392b39-3a42-40ef-99a8-cf1b30b9043d",
+      "scenarioKey": "safe",
+      "callerName": "Apollo Clinic Reminder",
+      "callerNumber": "+91 40 2360 7777",
+      "title": "Apollo Clinic Reminder",
+      "transcript": "Good morning, this is a reminder for your routine checkup tomorrow at 10:30 AM with Dr. Rao. No payment or OTP is needed.",
+      "riskScore": 0,
+      "riskLevel": "SAFE",
+      "reason": "No requests for OTPs, passwords, urgent payments, or sensitive personal data were detected.",
+      "matchedKeywords": [],
+      "warning": "సురక్షిత కాల్: ఈ సంభాషణలో ఎటువంటి మోసపూరిత లక్షణాలు కనిపించలేదు.",
+      "warnings": {
+        "en": "Safe Call: No scam patterns or sensitive data requests were found in this conversation.",
+        "te": "సురక్షిత కాల్: ఈ సంభాషణలో ఎటువంటి మోసపూరిత లక్షణాలు కనిపించలేదు.",
+        "hi": "सुरक्षित कॉल: इस बातचीत में कोई धोखाधड़ी या संवेदनशील जानकारी की मांग नहीं मिली।"
+      },
+      "language": "te"
+    },
+    {
+      "id": "6d36ad01-24f3-4a9b-867a-5f2991073cb3",
+      "analyzedAt": "2026-12-18T10:47:21.227Z",
+      "userId": "95392b39-3a42-40ef-99a8-cf1b30b9043d",
+      "scenarioKey": "safe",
+      "callerName": "Apollo Clinic Reminder",
+      "callerNumber": "+91 40 2360 7777",
+      "title": "Apollo Clinic Reminder",
+      "transcript": "Good morning, this is a reminder for your routine checkup tomorrow at 10:30 AM with Dr. Rao.",
+      "riskScore": 0,
+      "riskLevel": "SAFE",
+      "reason": "No requests for OTPs, passwords, urgent payments, or sensitive personal data were detected.",
+      "matchedKeywords": [],
+      "warning": "సురక్షిత కాల్: ఈ సంభాషణలో ఎటువంటి మోసపూరిత లక్షణాలు కనిపించలేదు.",
+      "warnings": {
+        "en": "Safe Call: No scam patterns or sensitive data requests were found in this conversation.",
+        "te": "సురక్షిత కాల్: ఈ సంభాషణలో ఎటువంటి మోసపూరిత లక్షణాలు కనిపించలేదు.",
+        "hi": "सुरक्षित कॉल: इस बातचीत में कोई धोखाधड़ी या संवेदनशील जानकारी की मांग नहीं मिली।"
+      },
+      "language": "te"
+    },
+    {
+      "id": "43805d89-54f0-4503-8d70-6dd5440c7816",
+      "analyzedAt": "2026-12-18T12:48:05.653Z",
+      "userId": "0702dc2b-1536-4506-95b6-01749ade69c7",
+      "scenarioKey": "otp",
+      "callerName": "Unknown Bank Desk",
+      "callerNumber": "+91 81042 99120",
+      "title": "Fake Bank OTP Scam",
+      "transcript": "Hello, I am calling from SBI Security Desk. Your ATM card is blocked. Please share the 6-digit OTP and your net-banking password immediately to reactivate.",
+      "riskScore": 100,
+      "riskLevel": "HIGH RISK",
+      "reason": "Detected request for OTP, PIN, or banking password, suspected bank or security desk impersonation, artificial time pressure and urgency tactics.",
+      "matchedKeywords": [
+        "OTP / Password Request",
+        "Bank Impersonation",
+        "Artificial Urgency"
+      ],
+      "warning": "హెచ్చరిక! ఈ కాల్ మోసం కావచ్చు. మీ OTP లేదా బ్యాంకింగ్ పాస్‌వర్డ్‌ను ఎవరితోనూ పంచుకోకండి.",
+      "warnings": {
+        "en": "Warning! This conversation may be a scam. Never share your OTP or banking password.",
+        "te": "హెచ్చరిక! ఈ కాల్ మోసం కావచ్చు. మీ OTP లేదా బ్యాంకింగ్ పాస్‌వర్డ్‌ను ఎవరితోనూ పంచుకోకండి.",
+        "hi": "चेतावनी! यह बातचीत एक घोटाला हो सकती है। अपना OTP या बैंकिंग पासवर्ड कभी साझा न करें।"
+      },
+      "language": "te"
+    },
+    {
+      "id": "424d681a-d2ac-48a4-8564-c019fed1307d",
+      "analyzedAt": "2026-12-18T12:48:48.741Z",
+      "userId": "0702dc2b-1536-4506-95b6-01749ade69c7",
+      "scenarioKey": "lottery",
+      "callerName": "Mega Prize Claim",
+      "callerNumber": "+91 70931 44512",
+      "title": "Fake Lottery Prize Claim",
+      "transcript": "Congratulations! Your mobile number won a Rs. 5,00,000 lucky draw prize. Share your Aadhaar number and pay a small processing fee to claim.",
+      "riskScore": 65,
+      "riskLevel": "SUSPICIOUS",
+      "reason": "Detected unsolicited lottery or prize claim, request for an upfront verification or processing payment, request for sensitive personal identification (such as Aadhaar or card details).",
+      "matchedKeywords": [
+        "Fake Prize / Lottery Claim",
+        "Upfront Fee / Payment Demand",
+        "Sensitive ID Request"
+      ],
+      "warning": "Caution! Unsolicited offers or requests for personal details and fees are suspicious. Verify independently before acting.",
+      "warnings": {
+        "en": "Caution! Unsolicited offers or requests for personal details and fees are suspicious. Verify independently before acting.",
+        "te": "జాగ్రత్త! లాటరీ లేదా వ్యక్తిగత వివరాలు అడిగే కాల్స్ అనుమానాస్పదం. నిర్ధారించుకున్న తర్వాతే స్పందించండి.",
+        "hi": "सावधान! लॉटरी या इनाम के नाम पर व्यक्तिगत जानकारी या शुल्क मांगने वाली कॉल संदिग्ध हैं।"
+      },
+      "language": "en"
+    },
+    {
+      "id": "1503713e-e398-43d6-b27f-d097f9aa3fa4",
+      "analyzedAt": "2026-12-18T12:48:58.238Z",
+      "userId": "0702dc2b-1536-4506-95b6-01749ade69c7",
+      "scenarioKey": "safe",
+      "callerName": "Apollo Clinic Reminder",
+      "callerNumber": "+91 40 2360 7777",
+      "title": "Apollo Clinic Reminder",
+      "transcript": "Good morning, this is a reminder for your routine checkup tomorrow at 10:30 AM with Dr. Rao. No payment or OTP is needed.",
+      "riskScore": 0,
+      "riskLevel": "SAFE",
+      "reason": "No requests for OTPs, passwords, urgent payments, or sensitive personal data were detected.",
+      "matchedKeywords": [],
+      "warning": "Safe Call: No scam patterns or sensitive data requests were found in this conversation.",
+      "warnings": {
+        "en": "Safe Call: No scam patterns or sensitive data requests were found in this conversation.",
+        "te": "సురక్షిత కాల్: ఈ సంభాషణలో ఎటువంటి మోసపూరిత లక్షణాలు కనిపించలేదు.",
+        "hi": "सुरक्षित कॉल: इस बातचीत में कोई धोखाधड़ी या संवेदनशील जानकारी की मांग नहीं मिली।"
+      },
+      "language": "en"
+    },
+    {
+      "id": "c6c6dd92-bf3c-4ab0-b0f3-109c0faabc09",
+      "analyzedAt": "2026-12-18T12:50:31.244Z",
+      "userId": "0702dc2b-1536-4506-95b6-01749ade69c7",
+      "scenarioKey": "otp",
+      "callerName": "Unknown Bank Desk",
+      "callerNumber": "+91 81042 99120",
+      "title": "Fake Bank OTP Scam",
+      "transcript": "Hello, I am calling from SBI Security Desk. Your ATM card is blocked. Please share the 6-digit OTP and your net-banking password immediately to reactivate.",
+      "riskScore": 100,
+      "riskLevel": "HIGH RISK",
+      "reason": "Detected request for OTP, PIN, or banking password, suspected bank or security desk impersonation, artificial time pressure and urgency tactics.",
+      "matchedKeywords": [
+        "OTP / Password Request",
+        "Bank Impersonation",
+        "Artificial Urgency"
+      ],
+      "warning": "Warning! This conversation may be a scam. Never share your OTP or banking password.",
+      "warnings": {
+        "en": "Warning! This conversation may be a scam. Never share your OTP or banking password.",
+        "te": "హెచ్చరిక! ఈ కాల్ మోసం కావచ్చు. మీ OTP లేదా బ్యాంకింగ్ పాస్‌వర్డ్‌ను ఎవరితోనూ పంచుకోకండి.",
+        "hi": "चेतावनी! यह बातचीत एक घोटाला हो सकती है। अपना OTP या बैंकिंग पासवर्ड कभी साझा न करें।"
+      },
+      "language": "en"
+    }
+  ],
+  "trustedContacts": [
+    {
+      "id": "737c2df5-999e-4152-90d3-452565fccc66",
+      "userId": "95392b39-3a42-40ef-99a8-cf1b30b9043d",
+      "name": "Priya Sharma",
+      "phone": "+91 98490 21456",
+      "relationship": "Daughter",
+      "isTrusted": true,
+      "lastAlertSimulatedAt": null,
+      "createdAt": "2026-12-18T10:36:28.191Z",
+      "updatedAt": "2026-12-18T10:36:28.191Z"
+    },
+    {
+      "id": "fc22fa3e-b0c4-42c2-a10e-b97b625c4c33",
+      "userId": "95392b39-3a42-40ef-99a8-cf1b30b9043d",
+      "name": "Arjun Kulkarni",
+      "phone": "+91 91234 78901",
+      "relationship": "Son",
+      "isTrusted": true,
+      "lastAlertSimulatedAt": null,
+      "createdAt": "2026-12-18T10:36:28.193Z",
+      "updatedAt": "2026-12-18T10:36:28.193Z"
+    },
+    {
+      "id": "688a6bea-f3f4-4efc-b651-c7a1782b8503",
+      "userId": "0702dc2b-1536-4506-95b6-01749ade69c7",
+      "name": "devi",
+      "phone": "8978787218",
+      "relationship": "daughter",
+      "isTrusted": true,
+      "lastAlertSimulatedAt": null,
+      "createdAt": "2026-12-18T12:49:42.887Z",
+      "updatedAt": "2026-12-18T12:49:42.887Z"
+    }
+  ],
+  "termsAcceptances": [
+    {
+      "id": "7f4bf413-478e-4563-af1a-1954cb0330af",
+      "userId": "0702dc2b-1536-4506-95b6-01749ade69c7",
+      "termsVersion": "1.0",
+      "acceptedAt": "2026-12-18T10:06:27.079Z"
+    },
+    {
+      "id": "d59bb1c0-d178-4c56-9ea3-6a221ab1fdc2",
+      "userId": "95392b39-3a42-40ef-99a8-cf1b30b9043d",
+      "termsVersion": "1.0",
+      "acceptedAt": "2026-12-18T10:06:27.079Z"
+    },
+    {
+      "id": "eeb5c41d-a992-4843-9915-6f09c02a79b5",
+      "userId": "0702dc2b-1536-4506-95b6-01749ade69c7",
+      "termsVersion": "1.0",
+      "acceptedAt": "2026-12-18T12:50:44.363Z"
+    }
+  ],
+  "passwordResetLogs": [
+    {
+      "id": "a54ca903-7b13-4537-9d57-b038622700a0",
+      "email": "pavanakula0001@gmail.com",
+      "requestedAt": "2026-12-18T10:02:32.938Z"
+    },
+    {
+      "id": "1ab939c1-acba-4d06-ae38-62b831d2e46d",
+      "email": "pavanakula0001@gmail.com",
+      "requestedAt": "2026-12-18T10:02:34.753Z"
+    },
+    {
+      "id": "bd5968b9-8371-496b-aaba-add4200f6633",
+      "email": "pavanakula0001@gmail.com",
+      "requestedAt": "2026-12-18T10:02:35.521Z"
+    },
+    {
+      "id": "7aef90af-faf2-453b-8610-9fadb905c052",
+      "email": "pavanakula0001@gmail.com",
+      "requestedAt": "2026-12-18T10:02:35.912Z"
+    },
+    {
+      "id": "f11a1e81-2514-491e-8aef-da6ec1ec262b",
+      "email": "pavanakula0001@gmail.com",
+      "requestedAt": "2026-12-18T10:02:36.337Z"
+    }
+  ]
+}
